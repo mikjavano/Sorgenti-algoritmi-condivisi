@@ -1,4 +1,6 @@
-    //region ------------------------------[ band getter ]------------------------------------------
+------------------------------[ questo converte da char[] a int ]---------------------------------
+
+//region ------------------------------[ band getter ]------------------------------------------
     //todo { ◼ BAND INT GETTER }
     private int private_alterInt(){
         boolean validita_finale = Non_valido;
@@ -154,6 +156,121 @@ private boolean analisi_ValiditaBandInt(){
         caratteri[11] = '9';
         return caratteri;
     }
+
+------------------------------[ questo converte da int a char[] ]---------------------------------
+
+
+    char[] getBandChar(int numero_int) {
+        //Log.d("TestBandMake", "numero_int  = " + numero_int);
+        //int: tipo intero a 32-bit con segno; valori da -2147483648 a 2147483647
+        if(numero_int == 0){
+            char[] zero = {'0'};
+            return zero;
+        } else if (numero_int == -2147483648) {
+            char[] limite_minimo = {'-','2','1','4','7','4','8','3','6','4','8'};
+            return limite_minimo;
+        } else if (numero_int == 2147483647){
+            char[] limita_massimo = {'2','1','4','7','4','8','3','6','4','7'};
+            return limita_massimo;
+        } else {
+            int numero_in_analisi = 0;
+            //------------------------------------------------------------------------------------------
+            boolean operatore_negativo_presente = Non_presente;
+            if (numero_int < 0) {
+                operatore_negativo_presente = Presente;
+                numero_in_analisi = (int) -numero_int;
+            } else {
+                numero_in_analisi = numero_int;
+            }
+            //------------------------------------------------------------------------------------------
+            int lunghezza = length(numero_in_analisi);
+            int interuttore = 1;
+            int contattore;
+            int numero_a;
+            int numero_b = 0;
+            char carattere;
+            if (operatore_negativo_presente == Presente) {
+                this.bandChar = new char[lunghezza + 1];
+                contattore = lunghezza + 1;
+            } else {
+                this.bandChar = new char[lunghezza];
+                contattore = lunghezza;
+            }
+            //Log.d("TestBandMake", "lunghezza  = " + lunghezza);
+            //Log.d("TestBandMake", "numero_in_analisi  = " + numero_in_analisi);
+
+            while (interuttore == 1) {
+                contattore--;
+                numero_a = numero_in_analisi % 10;
+                //Log.d("TestBandMake", "numero_a  = " + numero_a);
+
+                if ((contattore == 0) && (operatore_negativo_presente == Presente)) {
+                    this.bandChar[contattore] = '-';
+                } else {
+                    numero_b = (numero_in_analisi / 10);
+                    carattere = (char) ('0' + numero_a);
+                    //Log.d("TestBandMake", "carattere convertito  = " + carattere);
+                    this.bandChar[contattore] = carattere;
+                }
+                numero_in_analisi = (int) numero_b;
+                if (contattore == 0) {
+                    interuttore = 0;
+                }
+            }
+            return this.bandChar;
+        }
+    }
+    private int length(int numero_da_misurare){
+        int numero_in_analisi = 0;
+        //------------------------------------------------------------------------------------------
+        int lunghezza = 0;
+        boolean operatore_negativo_presente = Non_presente;
+        if(numero_da_misurare < 0){
+            operatore_negativo_presente = Presente;
+            numero_in_analisi = (int) -numero_da_misurare;
+        }else{
+            numero_in_analisi = numero_da_misurare;
+        }
+        //------------------------------------------------------------------------------------------
+        if (numero_in_analisi > 0) {
+            lunghezza = 1;
+        }
+        if (numero_in_analisi > 9) {
+            lunghezza = 2;
+        }
+        if (numero_in_analisi > 99) {
+            lunghezza = 3;
+        }
+        if (numero_in_analisi > 999) {
+            lunghezza = 4;
+        }
+        if (numero_in_analisi > 9999) {
+            lunghezza = 5;
+        }
+        if (numero_in_analisi > 99999) {
+            lunghezza = 6;
+        }
+        if (numero_in_analisi > 999999) {
+            lunghezza = 7;
+        }
+        if (numero_in_analisi > 9999999) {
+            lunghezza = 8;
+        }
+        if (numero_in_analisi > 99999999) {
+            lunghezza = 9;
+        }
+        if (numero_in_analisi > 999999999) {
+            lunghezza = 10;
+        }
+        if(operatore_negativo_presente == Presente){lunghezza++;}
+        //int: tipo intero a 32-bit con segno; valori da -2147483648 a 2147483647
+        return lunghezza;
+    }
+
+
+
+
+
 
 
 
