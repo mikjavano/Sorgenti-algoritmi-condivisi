@@ -77,3 +77,83 @@
             return 0;
         }
     }
+
+private boolean analisi_ValiditaBandInt(){
+        //----------[ Fase 1 analisi bandChar se contengono solo numeri e operatori - o + ]---------
+        boolean validita_finale = Valido;
+        boolean validita_analisi;
+        int lunghezza = this.bandChar.length - 1;
+        int interuttore = 1;
+        int interuttore_validita;
+        int contattore = -1;
+        int contattore_validita;
+        char carattere;
+        while (interuttore == 1){
+            contattore++;
+            interuttore_validita = 1;
+            contattore_validita = 1;
+            if(contattore == 0){
+                contattore_validita = -1;
+            }
+            validita_analisi = Non_valido;
+            carattere = this.bandChar[contattore];
+            while (interuttore_validita == 1){
+                contattore_validita++;
+                if(carattere == listaCaratteriValidiInt()[contattore_validita]){
+                    validita_analisi = Valido;
+                    interuttore_validita = 0;
+                }
+                if (contattore_validita == 11){interuttore_validita = 0;}
+            }
+
+            if(validita_analisi == Non_valido){
+                validita_finale = Non_valido;
+                interuttore = 0;
+            }
+            if(contattore == lunghezza){interuttore = 0;}
+        }
+        //------------------------------------------------------------------------------------------
+        //----------------------[ controllo validita finale sulla lunghezza ]-----------------------
+
+
+        if(validita_finale == Valido){
+            int lunghezza_bandChar = this.bandChar.length - 1;
+            boolean simbolo_iniziale_presente;
+            if((this.bandChar[0] == '-') || (this.bandChar[0] == '+')){
+                simbolo_iniziale_presente = Presente;
+            }else{
+                simbolo_iniziale_presente = Non_presente;
+            }
+            if (simbolo_iniziale_presente == Presente){
+                if(lunghezza_bandChar > 10){
+                    validita_finale = Non_valido;
+                }
+            }
+            if (simbolo_iniziale_presente == Non_presente){
+                if(lunghezza_bandChar > 9){
+                    validita_finale = Non_valido;
+                }
+            }
+        }
+        //------------------------------------------------------------------------------------------
+        return validita_finale;
+    }
+    private char[] listaCaratteriValidiInt(){
+        char[] caratteri = new char[12];
+        caratteri[0] += '-';
+        caratteri[1] = '+';
+        caratteri[2] = '0';
+        caratteri[3] = '1';
+        caratteri[4] = '2';
+        caratteri[5] = '3';
+        caratteri[6] = '4';
+        caratteri[7] = '5';
+        caratteri[8] = '6';
+        caratteri[9] = '7';
+        caratteri[10] = '8';
+        caratteri[11] = '9';
+        return caratteri;
+    }
+
+
+
