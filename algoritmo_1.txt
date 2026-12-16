@@ -267,6 +267,408 @@ private boolean analisi_ValiditaBandInt(){
         return lunghezza;
     }
 
+***************************************************************************************************
+***************************************************************************************************
+***************************************************************************************************
+***************************************************************************************************
+***********************************************[ CONVERTITRICE DA ARRAY CHAR[] LONG AL NUMERO LONG ]****************************************************
+
+
+    private long private_alterLong() {
+        boolean validita_finale = Non_valido;
+        boolean operatore_positivo_iniziale = Non_presente;
+        boolean operatore_negativo_iniziale = Non_presente;
+        long numero_finale = 0;
+        char[] bandChar_in_analisi;
+        //stampa("DebugAlterLong", "this.bandChar = ", this.bandChar);
+        if(this.bandChar != null) {
+            if (this.bandChar.length > 0) {
+                boolean bandCharValida = analisi_ValiditaBandLong();
+                if (bandCharValida) {
+                    int lunghezza;
+                    long porzione_Sinistra_del_limite_massimo = 922337203L;
+                    long porzione_Destra_del_limite_massimo = 6854775807L;
+                    long porzione_Sinistra_del_limite_minimo = 922337203L;
+                    long porzione_Destra_del_limite_minimo = 6854775808L;
+                    long porzione_sinistra = 0;//-1234* 1234*
+                    long porzione_destra = 0;
+                    //stampa("DebugAlterLong","this.bandChar = " , this.bandChar);
+                    if (this.bandChar[0] == '-'){
+                        operatore_negativo_iniziale = Presente;
+                        bandChar_in_analisi = new char[this.bandChar.length - 1];
+                        lunghezza = bandChar_in_analisi.length;
+                        int interuttore = 1;
+                        int contattore_1 = -1;
+                        int contattore_2 = 0;
+                        while (interuttore == 1){
+                            contattore_1++;
+                            contattore_2++;
+                            bandChar_in_analisi[contattore_1] = this.bandChar[contattore_2];
+                            if (contattore_1 == lunghezza -1){interuttore =0;}
+                        }
+                        //stampa("DebugAlterLong","this.bandChar = " , this.bandChar);
+                        //stampa("DebugAlterLong","bandChar_in_analisi = " , bandChar_in_analisi);
+                    }else if (this.bandChar[0] == '+'){
+                        operatore_positivo_iniziale = Presente;
+                        bandChar_in_analisi = new char[this.bandChar.length - 1];
+                        lunghezza = bandChar_in_analisi.length;
+                        int interuttore = 1;
+                        int contattore_1 = -1;
+                        int contattore_2 = 0;
+                        while (interuttore == 1){
+                            contattore_1++;
+                            contattore_2++;
+                            bandChar_in_analisi[contattore_1] = this.bandChar[contattore_2];
+                            if (contattore_1 == lunghezza -1){interuttore =0;}
+                        }
+                        //stampa("DebugAlterLong","this.bandChar = " , this.bandChar);
+                        //stampa("DebugAlterLong","bandChar_in_analisi = " , bandChar_in_analisi);
+                    }else{
+                        operatore_positivo_iniziale = Non_presente;
+                        operatore_negativo_iniziale = Non_presente;
+                        bandChar_in_analisi = new char[this.bandChar.length];
+                        lunghezza = bandChar_in_analisi.length;
+                        int interuttore = 1;
+                        int contattore = -1;
+                        while (interuttore == 1){
+                            contattore++;
+                            bandChar_in_analisi[contattore] = this.bandChar[contattore];
+                            if (contattore == lunghezza -1){interuttore =0;}
+                        }
+                        //stampa("DebugAlterLong","this.bandChar = " , this.bandChar);
+                        //stampa("DebugAlterLong","bandChar_in_analisi = " , bandChar_in_analisi);
+                    }
+
+                    if(operatore_negativo_iniziale == Presente){
+                        if (lunghezza == 19) {
+                            int interuttore = 1;
+                            int contattore = -1;
+                            //Log.w("DebugAlterLong", "step 1");
+                            while (interuttore == 1) {
+                                contattore++;
+                                porzione_sinistra = porzione_sinistra * 10 + (bandChar_in_analisi[contattore] - 48);
+                                //Log.w("DebugAlterLong", "1 Num in analisi porzione_sinistra = " + porzione_sinistra);
+                                if (contattore == 8) {
+                                    interuttore = 0;
+                                }
+                            }
+                            //Log.v("DebugAlterLong" , "Band porzione_sinistra = " + porzione_sinistra);
+                            interuttore = 1;
+                            //Log.w("DebugAlterLong", "step 2");
+                            while (interuttore == 1) {
+                                contattore++;
+                                porzione_destra = porzione_destra * 10 + (bandChar_in_analisi[contattore] - 48);
+                                //Log.w("DebugAlterLong", "2 Num in analisi porzione_destra = " + porzione_destra);
+                                if (contattore == lunghezza-1) {
+                                    interuttore = 0;
+                                }
+                            }
+                            //Log.v("DebugAlterLong" , "Band porzione_destra = " + porzione_destra);
+                            //Log.v("DebugAlterLong" , "------------------------------------------------");
+                            //Log.v("DebugAlterLong" , "Band porzione_destra = " + porzione_sinistra);
+                            //Log.v("DebugAlterLong" , "Band porzione_Sinistra_del_limite_minimo = " + porzione_Sinistra_del_limite_minimo);
+                            //Log.v("DebugAlterLong" , "Band porzione_destra = " + porzione_destra);
+                            //Log.v("DebugAlterLong" , "Band porzione_Destra_del_limite_minimo = " + porzione_Destra_del_limite_minimo);
+                            if ((porzione_sinistra >= porzione_Sinistra_del_limite_minimo) && (porzione_destra > porzione_Destra_del_limite_minimo)) {
+                                setErrorExceptionBandLong(Presente);
+                            }
+                            if ((porzione_sinistra <= porzione_Sinistra_del_limite_minimo) && (porzione_destra <= porzione_Destra_del_limite_minimo)) {
+
+                                //---------[ Ultimo step analisi Validita inizio trasformazione finale ]--------
+                                int interuttore_finale = 1;
+                                int contattore_finale = -1;
+
+                                while (interuttore_finale == 1) {
+                                    contattore_finale++;
+                                    numero_finale = numero_finale * 10 + (bandChar_in_analisi[contattore_finale] - 48);
+
+                                    if (contattore_finale == lunghezza -1) {
+                                        interuttore_finale = 0;
+                                    }
+                                }
+                                //Log.w("DebugAlterLong", "3 Num in analisi numero_finale = " + numero_finale);
+                                //------------------------------------------------------------------------------
+                            }
+
+                        } else if (lunghezza < 19) {
+                            // controllo normale
+
+                            int interuttore = 1;
+                            int contattore = -1;
+                            long numero_in_analisi = 0;
+                            //Log.w("DebugAlterLong", "step 4");
+                            while (interuttore == 1) {
+                                contattore++;
+                                numero_finale = numero_finale * 10 + (bandChar_in_analisi[contattore] - 48);
+                                if (contattore == lunghezza -1) {
+                                    interuttore = 0;
+                                }
+                            }
+                            //Log.w("DebugAlterLong", "4 Num in analisi numero_in_analisi = " + numero_in_analisi);
+                        }
+
+
+                    }
+                    if(operatore_positivo_iniziale == Presente){
+                        if (lunghezza == 19) {
+                            int interuttore = 1;
+                            int contattore = -1;
+                            //Log.w("DebugAlterLong", "step 5");
+                            while (interuttore == 1) {
+                                contattore++;
+                                porzione_sinistra = porzione_sinistra * 10 + (bandChar_in_analisi[contattore] - 48);
+                                //Log.w("DebugAlterLong", "6 Num in analisi porzione_sinistra = " + porzione_sinistra);
+                                if (contattore == 8) {
+                                    interuttore = 0;
+                                }
+                            }
+                            //Log.v("DebugAlterLong" , "Band porzione_sinistra = " + porzione_sinistra);
+                            interuttore = 1;
+                            //Log.w("DebugAlterLong", "step 7");
+                            while (interuttore == 1) {
+                                contattore++;
+                                porzione_destra = porzione_destra * 10 + (bandChar_in_analisi[contattore] - 48);
+                                //Log.w("DebugAlterLong", "8 Num in analisi porzione_destra = " + porzione_destra);
+                                if (contattore == lunghezza-1) {
+                                    interuttore = 0;
+                                }
+                            }
+                            //Log.v("DebugAlterLong" , "Band porzione_destra = " + porzione_destra);
+                            //Log.v("DebugAlterLong" , "------------------------------------------------");
+                            //Log.v("DebugAlterLong" , "Band porzione_destra = " + porzione_sinistra);
+                            //Log.v("DebugAlterLong" , "Band porzione_Sinistra_del_limite_minimo = " + porzione_Sinistra_del_limite_minimo);
+                            //Log.v("DebugAlterLong" , "Band porzione_destra = " + porzione_destra);
+                            //Log.v("DebugAlterLong" , "Band porzione_Destra_del_limite_minimo = " + porzione_Destra_del_limite_minimo);
+                            if ((porzione_sinistra >= porzione_Sinistra_del_limite_massimo) && (porzione_destra > porzione_Destra_del_limite_massimo)) {
+                                setErrorExceptionBandLong(Presente);
+                            }
+                            if ((porzione_sinistra <= porzione_Sinistra_del_limite_massimo) && (porzione_destra <= porzione_Destra_del_limite_massimo)) {
+
+                                //---------[ Ultimo step analisi Validita inizio trasformazione finale ]--------
+                                int interuttore_finale = 1;
+                                int contattore_finale = -1;
+
+                                while (interuttore_finale == 1) {
+                                    contattore_finale++;
+                                    numero_finale = numero_finale * 10 + (bandChar_in_analisi[contattore_finale] - 48);
+
+                                    if (contattore_finale == lunghezza -1) {
+                                        interuttore_finale = 0;
+                                    }
+                                }
+                                //Log.w("DebugAlterLong", "9 Num in analisi numero_finale = " + numero_finale);
+                                //------------------------------------------------------------------------------
+                            }
+
+                        } else if (lunghezza < 19) {
+                            // controllo normale
+
+                            int interuttore = 1;
+                            int contattore = -1;
+                            long numero_in_analisi = 0;
+                            //Log.w("DebugAlterLong", "step 10");
+                            while (interuttore == 1) {
+                                contattore++;
+                                numero_finale = numero_finale * 10 + (bandChar_in_analisi[contattore] - 48);
+                                if (contattore == lunghezza -1) {
+                                    interuttore = 0;
+                                }
+                            }
+                            //Log.w("DebugAlterLong", "11 Num in analisi numero_in_analisi = " + numero_in_analisi);
+                        }
+                    }
+                    if((operatore_positivo_iniziale == Non_presente) && (operatore_negativo_iniziale == Non_presente)){
+
+                        if (lunghezza == 19) {
+                            int interuttore = 1;
+                            int contattore = -1;
+                            //Log.w("DebugAlterLong", "step 12");
+                            while (interuttore == 1) {
+                                contattore++;
+                                porzione_sinistra = porzione_sinistra * 10 + (bandChar_in_analisi[contattore] - 48);
+                                //Log.w("DebugAlterLong", "13 Num in analisi porzione_sinistra = " + porzione_sinistra);
+                                if (contattore == 8) {
+                                    interuttore = 0;
+                                }
+                            }
+                            //Log.v("DebugAlterLong" , "Band porzione_sinistra = " + porzione_sinistra);
+                            interuttore = 1;
+                            //Log.w("DebugAlterLong", "step 14");
+                            while (interuttore == 1) {
+                                contattore++;
+                                porzione_destra = porzione_destra * 10 + (bandChar_in_analisi[contattore] - 48);
+                                //Log.w("DebugAlterLong", "15 Num in analisi porzione_destra = " + porzione_destra);
+                                if (contattore == lunghezza-1) {
+                                    interuttore = 0;
+                                }
+                            }
+                            //Log.v("DebugAlterLong" , "Band porzione_destra = " + porzione_destra);
+                            //Log.v("DebugAlterLong" , "------------------------------------------------");
+                            //Log.v("DebugAlterLong" , "Band porzione_destra = " + porzione_sinistra);
+                            //Log.v("DebugAlterLong" , "Band porzione_Sinistra_del_limite_minimo = " + porzione_Sinistra_del_limite_minimo);
+                            //Log.v("DebugAlterLong" , "Band porzione_destra = " + porzione_destra);
+                            //Log.v("DebugAlterLong" , "Band porzione_Destra_del_limite_minimo = " + porzione_Destra_del_limite_minimo);
+                            if ((porzione_sinistra >= porzione_Sinistra_del_limite_massimo) && (porzione_destra > porzione_Destra_del_limite_massimo)) {
+                                setErrorExceptionBandLong(Presente);
+                            }
+                            if ((porzione_sinistra <= porzione_Sinistra_del_limite_massimo) && (porzione_destra <= porzione_Destra_del_limite_massimo)) {
+
+                                //---------[ Ultimo step analisi Validita inizio trasformazione finale ]--------
+                                int interuttore_finale = 1;
+                                int contattore_finale = -1;
+
+                                while (interuttore_finale == 1) {
+                                    contattore_finale++;
+                                    numero_finale = numero_finale * 10 + (bandChar_in_analisi[contattore_finale] - 48);
+
+                                    if (contattore_finale == lunghezza -1) {
+                                        interuttore_finale = 0;
+                                    }
+                                }
+                                //Log.w("DebugAlterLong", "16 Num in analisi numero_finale = " + numero_finale);
+                                //------------------------------------------------------------------------------
+                            }
+
+
+                        } else if (lunghezza < 19) {
+                            // controllo normale
+
+                            int interuttore = 1;
+                            int contattore = -1;
+                            long numero_in_analisi = 0;
+                            //Log.w("DebugAlterLong", "step 17");
+                            while (interuttore == 1) {
+                                contattore++;
+                                numero_finale = numero_finale * 10 + (bandChar_in_analisi[contattore] - 48);
+                                if (contattore == lunghezza -1) {
+                                    interuttore = 0;
+                                }
+                            }
+                            //Log.w("DebugAlterLong", "18 Num in analisi numero_in_analisi = " + numero_in_analisi);
+                        }
+
+                    }
+
+
+                }else{
+                    setErrorExceptionBandLong(Presente);
+                    numero_finale = 0;
+                }
+
+            }else{
+                setErrorExceptionBandLong(Presente);
+                numero_finale = 0;
+            }
+        }else{
+            setErrorExceptionBandLong(Presente);
+            numero_finale = 0;
+        }
+
+        if(numero_finale != '0') {
+            if (operatore_negativo_iniziale == Presente) {
+                numero_finale = -numero_finale;
+                return numero_finale;
+            }
+            if (operatore_positivo_iniziale == Presente) {
+                return numero_finale;
+            }
+            if ((operatore_positivo_iniziale == Non_presente) && (operatore_negativo_iniziale == Non_presente)) {
+
+                return numero_finale;
+            }
+        }
+
+        return numero_finale;
+
+    }
+    private boolean analisi_ValiditaBandLong(){
+        //----------[ Fase 1 analisi bandChar se contengono solo numeri e operatori - o + ]---------
+        boolean validita_finale = Valido;
+        boolean validita_analisi;
+        int lunghezza = this.bandChar.length - 1;
+        int interuttore = 1;
+        int interuttore_validita;
+        int contattore = -1;
+        int contattore_validita;
+        char carattere;
+        while (interuttore == 1){
+            contattore++;
+            interuttore_validita = 1;
+            contattore_validita = 1;
+            if(contattore == 0){
+                contattore_validita = -1;
+            }
+            validita_analisi = Non_valido;
+            carattere = this.bandChar[contattore];
+            while (interuttore_validita == 1){
+                contattore_validita++;
+                if(carattere == listaCaratteriValidiBandLong()[contattore_validita]){
+                    validita_analisi = Valido;
+                    interuttore_validita = 0;
+                }
+                if (contattore_validita == 11){interuttore_validita = 0;}
+            }
+
+            if(validita_analisi == Non_valido){
+                validita_finale = Non_valido;
+                interuttore = 0;
+            }
+            if(contattore == lunghezza){interuttore = 0;}
+        }
+        //------------------------------------------------------------------------------------------
+        //----------------------[ controllo validita finale sulla lunghezza ]-----------------------
+
+
+        if(validita_finale == Valido){
+            int lunghezza_bandChar = this.bandChar.length - 1;
+            boolean simbolo_iniziale_presente;
+            if((this.bandChar[0] == '-') || (this.bandChar[0] == '+')){
+                simbolo_iniziale_presente = Presente;
+            }else{
+                simbolo_iniziale_presente = Non_presente;
+            }
+            if (simbolo_iniziale_presente == Presente){
+                if(lunghezza_bandChar > 19){
+                    validita_finale = Non_valido;
+                }
+            }
+            if (simbolo_iniziale_presente == Non_presente){
+                if(lunghezza_bandChar > 18){
+                    validita_finale = Non_valido;
+                }
+            }
+        }
+        //------------------------------------------------------------------------------------------
+        if(validita_finale == Non_valido) {
+            setErrorExceptionBandLong(Presente);
+        }
+        return validita_finale;
+    }
+    private char[] listaCaratteriValidiBandLong(){
+        char[] caratteri = new char[12];
+        caratteri[0] += '-';
+        caratteri[1] = '+';
+        caratteri[2] = '0';
+        caratteri[3] = '1';
+        caratteri[4] = '2';
+        caratteri[5] = '3';
+        caratteri[6] = '4';
+        caratteri[7] = '5';
+        caratteri[8] = '6';
+        caratteri[9] = '7';
+        caratteri[10] = '8';
+        caratteri[11] = '9';
+        return caratteri;
+    }
+
+
+
+
+
+
+
+
+
 
 
 
