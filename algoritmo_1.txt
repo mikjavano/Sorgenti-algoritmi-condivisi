@@ -1,0 +1,79 @@
+    //region ------------------------------[ band getter ]------------------------------------------
+    //todo { ◼ BAND INT GETTER }
+    private int private_alterInt(){
+        boolean validita_finale = Non_valido;
+        boolean operatore_iniziale = Non_presente;
+        int numero_finale = 0;
+        if(this.bandChar != null) {
+            if (this.bandChar.length > 0) {
+                boolean bandCharValida = analisi_ValiditaBandInt();
+                if (bandCharValida) {
+                    //Log.v("NEWSTRING" , "CICL0 TRASFORMAZIONI IN LONG AVVIATO ");
+                    int lunghezza = this.bandChar.length - 1;
+                    int interuttore = 1;
+                    int contattore;
+                    long numero_in_analisi = 0;
+                    if ((this.bandChar[0] == '-') || (this.bandChar[0] == '+')) {
+                        operatore_iniziale = true;
+                        contattore = 0;
+                    } else {
+                        contattore = -1;
+                    }
+                    while (interuttore == 1) {
+                        contattore++;
+                        numero_in_analisi = numero_in_analisi * 10 + (this.bandChar[contattore] - 48);
+                        if (contattore == lunghezza) {
+                            interuttore = 0;
+                        }
+                    }
+                    if (operatore_iniziale == Presente) {
+                        if (this.bandChar[0] == '-') {
+                            numero_in_analisi = -numero_in_analisi;
+                        }
+                    }
+                    if ((numero_in_analisi >= -2147483648) && (numero_in_analisi <= 2147483647)) {
+                        //Log.v("NEWSTRING", "CICL0 TRASFORMAZIONI IN INT FINALE AVVIATO ");
+                        validita_finale = Valido;
+                        //---------[ Ultimo step analisi Validita inizio trasformazione finale ]--------
+
+                        int interuttore_finale = 1;
+                        int contattore_finale;
+                        if ((this.bandChar[0] == '-') || (this.bandChar[0] == '+')) {
+                            contattore_finale = 0;
+                        } else {
+                            contattore_finale = -1;
+                        }
+                        while (interuttore_finale == 1) {
+                            contattore_finale++;
+                            numero_finale = numero_finale * 10 + (this.bandChar[contattore_finale] - 48);
+                            if (contattore_finale == lunghezza) {
+                                interuttore_finale = 0;
+                            }
+                        }
+                        if (operatore_iniziale == Presente) {
+                            if (this.bandChar[0] == '-') {
+                                numero_finale = -numero_finale;
+                            }
+                        }
+
+                        //------------------------------------------------------------------------------
+                    }
+                }
+
+            }
+            //if(this.countDown > -1) {
+            //    contoAllaRovescia();
+            //}
+            if (validita_finale == Valido) {
+                return numero_finale;
+            }
+            {
+                //onDestroy();
+                setErrorExceptionBandInt(Presente);
+                return 0;
+            }
+        }else{
+
+            return 0;
+        }
+    }
